@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import { BASE_URL } from "../constants";
 import { i18n, type Locale } from "@/app/i18n";
+import { PageLayout } from "@/app/layout-components";
 
 const poppins = Poppins({
   weight: ["400", "700"],
@@ -50,7 +51,9 @@ export default async function RootLayout(props: RootLayoutProps) {
       {/* Explicit ICO favicon link for maximum compatibility. */}
       <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
-      <body className={`antialiased`}>{children}</body>
+      <body className={`antialiased`}>
+        <PageLayout>{children}</PageLayout>
+      </body>
     </html>
   );
 }
