@@ -1,5 +1,6 @@
 "use client";
 
+import { LocaleSwitcher, useLocaleSwitcher } from "@/app/i18n";
 import { Wrapper } from "./Wrapper";
 
 /**
@@ -11,10 +12,18 @@ type PageLayoutProps = {
 };
 
 export const PageLayout = ({ children }: PageLayoutProps) => {
+  const { localeOptions, currentLocale } = useLocaleSwitcher();
+
   return (
     <div className="min-h-screen flex flex-col">
       <div className="grow">
         <Wrapper>
+          <div className="flex justify-end mt-4">
+            <LocaleSwitcher
+              localeOptions={localeOptions}
+              selectedLocale={currentLocale}
+            />
+          </div>
           <div className="pb-24 pt-6">{children}</div>
         </Wrapper>
       </div>
