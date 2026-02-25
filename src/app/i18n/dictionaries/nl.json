@@ -1,0 +1,29 @@
+{
+  "homePage": {
+    "metadata": {
+      "title": "Home",
+      "desc": "Beschrijving van de homepagina"
+    },
+    "page": {
+      "title": "Hallo wereld!",
+      "text": "Ga naar <1>{link}</1> om foto's te bekijken",
+      "link": "fotografiepagina"
+    }
+  },
+  "photographyPage": {
+    "metadata": {
+      "title": "Fotografie",
+      "desc": "Beschrijving van de fotografiepagina"
+    },
+    "page": {
+      "title": "Fotografie",
+      "text": "Dit is de fotografiepagina. Ga terug naar de <1>{link}</1>",
+      "link": "homepagina"
+    }
+  },
+  "common": {
+    "buttons": {
+      "next": "Volgende"
+    }
+  }
+}
