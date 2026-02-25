@@ -1,7 +1,8 @@
 import "../globals.css";
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
-import { BASE_URL } from "@/app/constants";
+import { BASE_URL } from "../constants";
+import { i18n, type Locale } from "@/app/i18n";
 
 const poppins = Poppins({
   weight: ["400", "700"],
@@ -25,15 +26,27 @@ export const metadata: Metadata = {
   },
 };
 
+export async function generateStaticParams(): Promise<{ locale: Locale }[]> {
+  return i18n.locales.map((locale) => ({ locale }));
+}
+
 type RootLayoutProps = {
   children: React.ReactNode;
+  /**
+   * TODO: Ideally, params should be typed more strictly, as Promise<{ locale: Locale}>. But since upgrading to Next.js 15.5.0 and the introduction of typed routes feature,
+   * the build fails with an error: Type '{ lang: string; }' is not assignable to type '{ lang: "nl"; }, even though the docs use strongly typed params (https://nextjs.org/docs/app/guides/internationalization#static-rendering).
+   * Atm, no bug reports have been filed. Let's see what is the behaviour in the future versions.
+   */
+  params: Promise<{ locale: Locale | string }>;
 };
 
 export default async function RootLayout(props: RootLayoutProps) {
-  const { children } = props;
+  const { children, params } = props;
+
+  const { locale } = await params;
 
   return (
-    <html lang="en" className={`${poppins.variable}`}>
+    <html lang={locale} className={`${poppins.variable}`}>
       {/* Explicit ICO favicon link for maximum compatibility. */}
       <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
