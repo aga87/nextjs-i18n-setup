@@ -1,0 +1,29 @@
+{
+  "homePage": {
+    "metadata": {
+      "title": "Home",
+      "desc": "Description of the home page"
+    },
+    "page": {
+      "title": "Hello world!",
+      "text": "To see photos go to <1>{link}</1>",
+      "link": "photography page"
+    }
+  },
+  "photographyPage": {
+    "metadata": {
+      "title": "Photography",
+      "desc": "Description of the photography page"
+    },
+    "page": {
+      "title": "Photography",
+      "text": "This is the photography page. Go back to the <1>{link}</1>",
+      "link": "home page"
+    }
+  },
+  "common": {
+    "buttons": {
+      "next": "Next"
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import { type Metadata } from "next";
 import { type Locale, generateLanguagesMetadata } from "@/app/i18n";
-import { Heading, NavLink } from "@/app/components";
+import { Heading } from "@/app/components";
+import { getDictionary } from "@/app/i18n/getDictionary";
 import { BASE_URL } from "@/app/constants";
 
 type PhotographyPageProps = {
@@ -14,9 +15,13 @@ export async function generateMetadata(
 
   const { locale } = params;
 
+  const {
+    photographyPage: { metadata: t },
+  } = await getDictionary(locale);
+
   return {
-    title: "Photography",
-    description: "Description of the photography page",
+    title: t.title,
+    description: t.desc,
     alternates: {
       canonical: `/${locale}`,
       languages: generateLanguagesMetadata(BASE_URL),
@@ -28,14 +33,13 @@ export default async function PhotographyPage({
   params,
 }: PhotographyPageProps) {
   const { locale } = await params;
+  const {
+    photographyPage: { page: t },
+  } = await getDictionary(locale);
 
   return (
     <>
-      <Heading>Photography</Heading>
-      <p>
-        This is the photography page. Go back to{" "}
-        <NavLink text="home" path={`/${locale}`} />
-      </p>
+      <Heading>{t.title}</Heading>
     </>
   );
 }
