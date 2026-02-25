@@ -3,6 +3,7 @@ import { type Locale, generateLanguagesMetadata } from "@/app/i18n";
 import { Heading } from "@/app/components";
 import { getDictionary } from "@/app/i18n/getDictionary";
 import { BASE_URL } from "@/app/constants";
+import { PhotographyPageIntro } from "./components";
 
 type PhotographyPageProps = {
   params: Promise<{ locale: Locale }>;
@@ -40,6 +41,7 @@ export default async function PhotographyPage({
   return (
     <>
       <Heading>{t.title}</Heading>
+      <PhotographyPageIntro />
     </>
   );
 }

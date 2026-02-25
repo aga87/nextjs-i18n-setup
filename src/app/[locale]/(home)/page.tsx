@@ -3,6 +3,7 @@ import { type Locale, generateLanguagesMetadata } from "@/app/i18n";
 import { Heading } from "@/app/components";
 import { getDictionary } from "@/app/i18n/getDictionary";
 import { BASE_URL } from "@/app/constants";
+import { HomePageIntro } from "./components";
 
 type HomePageProps = {
   params: Promise<{ locale: Locale }>;
@@ -38,6 +39,7 @@ export default async function Home({ params }: HomePageProps) {
   return (
     <>
       <Heading>{t.title}</Heading>
+      <HomePageIntro />
     </>
   );
 }

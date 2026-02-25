@@ -2,7 +2,8 @@ import "../globals.css";
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import { BASE_URL } from "../constants";
-import { i18n, type Locale } from "@/app/i18n";
+import { DictionaryProvider, i18n, type Locale } from "@/app/i18n";
+import { getDictionary } from "@/app/i18n/getDictionary";
 import { PageLayout } from "@/app/layout-components";
 
 const poppins = Poppins({
@@ -45,6 +46,7 @@ export default async function RootLayout(props: RootLayoutProps) {
   const { children, params } = props;
 
   const { locale } = await params;
+  const dictionary = await getDictionary(locale);
 
   return (
     <html lang={locale} className={`${poppins.variable}`}>
@@ -52,7 +54,9 @@ export default async function RootLayout(props: RootLayoutProps) {
       <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
       <body className={`antialiased`}>
-        <PageLayout>{children}</PageLayout>
+        <DictionaryProvider dictionary={dictionary}>
+          <PageLayout>{children}</PageLayout>
+        </DictionaryProvider>
       </body>
     </html>
   );
